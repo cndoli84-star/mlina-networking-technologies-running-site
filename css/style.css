@@ -1878,3 +1878,28 @@ textarea:focus-visible {
   text-align: center;
   background: linear-gradient(135deg, #edf4f8, #dce8f1);
 }
+
+
+/* LAZY CAROUSEL IMAGE REVEAL — preserve source quality, avoid blank flashes */
+.home-carousel-slide .home-solution-image {
+  background: linear-gradient(135deg, #eaf1f7 0%, #dce8f1 48%, #eef4f8 100%);
+}
+.home-carousel-slide .home-solution-image img {
+  background: #eaf1f7;
+  opacity: 1;
+  transition: opacity 220ms ease, transform 600ms ease;
+}
+.home-carousel-slide .home-solution-image.image-loading img {
+  opacity: 0;
+}
+.home-carousel-slide .home-solution-image.image-ready img {
+  opacity: 1;
+}
+.home-carousel-slide .home-solution-image.image-unavailable img {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-carousel-slide .home-solution-image img {
+    transition: none;
+  }
+}
