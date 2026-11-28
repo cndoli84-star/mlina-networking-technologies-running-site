@@ -345,27 +345,57 @@ document.addEventListener('DOMContentLoaded', () => {
     const status = carousel.querySelector('.home-carousel-status');
     if (!viewport || !track || slides.length < 2 || !prev || !next || dots.length !== slides.length) return;
 
-    // Prioritise the visible image and warm the next slide while visitors read.
-    const primeSlideImage = index => {
+    // Keep carousel photos lazy until the carousel is near the visitor's viewport.
+    // Then decode the current and next image ahead of the transition.
+    const warmSlideImage = index => {
       const slide = slides[(index + slides.length) % slides.length];
       const image = slide && slide.querySelector('img');
-      if (!image) return;
+      const imageFrame = slide && slide.querySelector('.home-solution-image');
+      if (!image || !imageFrame || image.dataset.warmed === 'true') return;
+      image.dataset.warmed = 'true';
       image.loading = 'eager';
       image.fetchPriority = index === 0 ? 'high' : 'low';
-    };
-    primeSlideImage(0);
-    primeSlideImage(1);
 
-    slides.forEach(slide => {
-      const image = slide.querySelector('img');
-      const imageFrame = slide.querySelector('.home-solution-image');
-      if (image && imageFrame) {
-        image.addEventListener('error', () => {
-          imageFrame.classList.add('image-unavailable');
-          image.alt = '';
-        }, { once: true });
+      const markReady = () => {
+        if (image.naturalWidth > 0) {
+          imageFrame.classList.remove('image-loading');
+          imageFrame.classList.add('image-ready');
+        }
+      };
+      const markUnavailable = () => {
+        imageFrame.classList.remove('image-loading');
+        imageFrame.classList.add('image-unavailable');
+        image.alt = '';
+      };
+
+      imageFrame.classList.add('image-loading');
+      image.addEventListener('load', markReady, { once: true });
+      image.addEventListener('error', markUnavailable, { once: true });
+      if (image.complete) {
+        if (image.naturalWidth > 0) markReady();
+        else markUnavailable();
+      } else if (typeof image.decode === 'function') {
+        image.decode().then(markReady).catch(() => {
+          if (image.complete && image.naturalWidth === 0) markUnavailable();
+        });
       }
-    });
+    };
+
+    const warmInitialSlides = () => {
+      warmSlideImage(0);
+      warmSlideImage(1);
+    };
+    if ('IntersectionObserver' in window) {
+      const imageObserver = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          warmInitialSlides();
+          imageObserver.disconnect();
+        }
+      }, { rootMargin: '650px 0px' });
+      imageObserver.observe(carousel);
+    } else {
+      warmInitialSlides();
+    }
 
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const duration = reduceMotion ? 0 : 720;
@@ -416,8 +446,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (moving) return;
       moving = true;
       position = nextPosition;
-      primeSlideImage(nextPosition - 1);
-      primeSlideImage(nextPosition);
+      warmSlideImage(nextPosition - 1);
+      warmSlideImage(nextPosition);
       placeTrack(true);
       if (!duration) {
         settleBoundary();
