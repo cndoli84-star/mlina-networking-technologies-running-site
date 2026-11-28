@@ -711,6 +711,7 @@
       <div class="technology-ecosystem-extra" id="technologyEcosystemMore" hidden>
         <div class="technology-ecosystem-grid">
           <article class="technology-ecosystem-card" id="networking">
+            <img class="technology-ecosystem-card-image" src="https://watchmenkc.com/images/products/wifi-installation.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" title="Enterprise wireless network installation">
             <span class="service-icon" aria-hidden="true">⌘</span>
             <h3>Enterprise Networking &amp; Wireless</h3>
             <p>Routing, switching, wireless access points, network management and multi-site connectivity.</p>
@@ -718,6 +719,7 @@
             <a class="learn" href="portfolio.html#networking">Explore networking technologies →</a>
           </article>
           <article class="technology-ecosystem-card" id="cybersecurity">
+            <img class="technology-ecosystem-card-image" src="https://www.indorack.co.id/assets/images/info/5%20Tips%20Memilih%20Server%20yang%20Tepat%20untuk%20CCTV%20Anda.png" alt="" aria-hidden="true" loading="lazy" decoding="async" title="Secure server and network infrastructure">
             <span class="service-icon" aria-hidden="true">◈</span>
             <h3>Cybersecurity &amp; Network Protection</h3>
             <p>Firewall deployment, VPN configuration, endpoint protection and secure connectivity.</p>
@@ -725,6 +727,7 @@
             <a class="learn" href="services.html#cybersecurity">Explore cybersecurity →</a>
           </article>
           <article class="technology-ecosystem-card" id="security">
+            <img class="technology-ecosystem-card-image" src="https://shop.nexustrd.com/cdn/shop/files/installation_03_43_24PM.png?v=1763639069" alt="" aria-hidden="true" loading="lazy" decoding="async" title="CCTV and electronic security installation">
             <span class="service-icon" aria-hidden="true">◉</span>
             <h3>Video Surveillance &amp; Access Control</h3>
             <p>IP cameras, video management, biometric identification and intelligent security systems.</p>
@@ -732,6 +735,7 @@
             <a class="learn" href="portfolio.html#security">Explore security technologies →</a>
           </article>
           <article class="technology-ecosystem-card" id="communications">
+            <img class="technology-ecosystem-card-image" src="https://koala.sh/api/image/v2-13k9jm-2oy8a.jpg?dream=&height=768&width=1344" alt="" aria-hidden="true" loading="lazy" decoding="async" title="Business technology and communications specialists">
             <span class="service-icon" aria-hidden="true">☎</span>
             <h3>Business Communication Systems</h3>
             <p>IP telephony, VoIP, PBX deployment, SIP integration and call management.</p>
@@ -739,6 +743,7 @@
             <a class="learn" href="portfolio.html#communications">Explore communication platforms →</a>
           </article>
           <article class="technology-ecosystem-card" id="servers">
+            <img class="technology-ecosystem-card-image" src="https://corenode.solutions/images/factory.png?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async" title="Server and computing infrastructure">
             <span class="service-icon" aria-hidden="true">☁</span>
             <h3>Server Infrastructure &amp; Web Platforms</h3>
             <p>Website development, hosting environments, server deployment and administration.</p>
@@ -746,12 +751,14 @@
             <a class="learn" href="portfolio.html#servers">Explore server technologies →</a>
           </article>
           <article class="technology-ecosystem-card">
+            <img class="technology-ecosystem-card-image" src="https://buildingfibrenetworks.com.au/assets/about/BFN-ABOUT-IMAGE.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" title="Fibre optic cable installation and data infrastructure">
             <span class="service-icon" aria-hidden="true">⌗</span>
             <h3>Fibre Optic &amp; Data Infrastructure</h3>
             <p>Fibre installation, FTTH, termination, splicing, optical loss measurement and OTDR testing.</p>
             <a class="learn" href="fibre-optic-otdr.html">Explore fibre infrastructure →</a>
           </article>
           <article class="technology-ecosystem-card">
+            <img class="technology-ecosystem-card-image" src="https://corenode.solutions/images/factory.png?v=2" alt="" aria-hidden="true" loading="lazy" decoding="async" title="Professional business computing equipment">
             <span class="service-icon" aria-hidden="true">▣</span>
             <h3>Business Computing</h3>
             <p>Professional business computing equipment and endpoint deployment.</p>
@@ -816,6 +823,62 @@
   .technology-brand-highlights { gap: 7px; }
   .technology-brand-highlights span { padding: 8px 11px; font-size: 12px; }
   .technology-ecosystem-grid { grid-template-columns: 1fr; }
+}
+
+/* Technology ecosystem cards: full-bleed imagery with accessible white foreground copy */
+.technology-ecosystem-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:285px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  background:#082746;
+  border-color:rgba(255,255,255,.24);
+  box-shadow:0 8px 22px rgba(0,0,0,.16);
+}
+.technology-ecosystem-card::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:linear-gradient(112deg,rgba(3,19,36,.91) 0%,rgba(3,24,45,.79) 58%,rgba(3,24,45,.7) 100%);
+  pointer-events:none;
+}
+.technology-ecosystem-card-image{
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  opacity:.9;
+  transform:scale(1.01);
+  transition:transform .5s ease,opacity .35s ease;
+}
+.technology-ecosystem-card:hover .technology-ecosystem-card-image{
+  opacity:1;
+  transform:scale(1.055);
+}
+.technology-ecosystem-card .service-icon,
+.technology-ecosystem-card h3,
+.technology-ecosystem-card p,
+.technology-ecosystem-card .learn{
+  position:relative;
+  z-index:1;
+  color:#fff;
+  text-shadow:0 2px 5px rgba(0,0,0,.8);
+}
+.technology-ecosystem-card .service-icon{color:#c4e65a}
+.technology-ecosystem-card strong{color:#d6f477}
+.technology-ecosystem-card .learn{color:#d6f477;margin-top:auto;padding-top:8px}
+.technology-ecosystem-card p{color:rgba(255,255,255,.97)}
+@media(prefers-reduced-motion:reduce){
+  .technology-ecosystem-card-image{transition:none}
+  .technology-ecosystem-card:hover .technology-ecosystem-card-image{transform:none}
 }
 </style>
 
