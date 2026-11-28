@@ -1939,3 +1939,70 @@ textarea:focus-visible {
 @media(max-width:900px){.impact-card{min-height:350px}.impact-media{height:124px}}
 @media(max-width:600px){.impact-card{min-height:0;padding:16px 16px 18px}.impact-media{height:158px;margin-bottom:14px}.impact-card p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.impact-media img{transition:none!important}.impact-card:hover .impact-media img{transform:none}}
+
+
+/* MLINA IN NUMBERS — full-card photographic backgrounds with high-contrast white copy */
+.home-page .impact-card{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#082746;
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 8px 22px rgba(3,18,35,.2);
+}
+.home-page .impact-card .impact-media{
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  width:100%;
+  height:100%;
+  margin:0;
+  border:0;
+  border-radius:inherit;
+  background:#082746;
+}
+.home-page .impact-card .impact-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  opacity:.82;
+  transform:scale(1.015);
+  transition:transform .5s ease,opacity .35s ease;
+}
+.home-page .impact-card .impact-media::after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:0;
+  background:linear-gradient(112deg,rgba(3,19,36,.86) 0%,rgba(3,24,45,.72) 56%,rgba(3,24,45,.64) 100%);
+  pointer-events:none;
+}
+.home-page .impact-card:hover .impact-media img{
+  opacity:.95;
+  transform:scale(1.055);
+}
+.home-page .impact-card .impact-number,
+.home-page .impact-card h3,
+.home-page .impact-card p{
+  position:relative;
+  z-index:1;
+  color:#fff;
+  text-shadow:0 2px 5px rgba(0,0,0,.8);
+}
+.home-page .impact-card .impact-number{
+  font-weight:800;
+  letter-spacing:-.03em;
+}
+.home-page .impact-card h3{
+  font-weight:750;
+  line-height:1.25;
+}
+.home-page .impact-card p{
+  color:rgba(255,255,255,.96);
+  line-height:1.4;
+}
+@media(prefers-reduced-motion:reduce){
+  .home-page .impact-card .impact-media img{transition:none}
+  .home-page .impact-card:hover .impact-media img{transform:none}
+}
