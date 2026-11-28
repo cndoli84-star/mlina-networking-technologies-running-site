@@ -2174,3 +2174,139 @@ textarea:focus-visible {
     transition:none;
   }
 }
+
+
+/* About promise carousel: 80%-area layout with calm sequential fade/flip */
+.about-promise:not(.homepage-about-promise){
+  width:90vw;
+  max-width:1700px;
+  height:88vh;
+  height:88svh;
+  min-height:0;
+  margin:0 auto;
+  padding:clamp(18px,2.5vh,30px) 0;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+.about-promise:not(.homepage-about-promise) > .wrap{
+  width:100%;
+  max-width:none;
+  height:100%;
+  padding-inline:clamp(12px,2vw,28px);
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+}
+.about-promise:not(.homepage-about-promise) .about-promise-heading{
+  width:100%;
+  max-width:1100px;
+  flex:0 0 auto;
+  margin:0 auto clamp(12px,1.8vh,20px);
+}
+.about-promise:not(.homepage-about-promise) .about-promise-window{
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+  display:block;
+  overflow:hidden;
+  perspective:1400px;
+}
+.about-promise:not(.homepage-about-promise) .about-promise-track{
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  padding:0;
+  margin:0;
+  transform:none !important;
+  transition:none !important;
+}
+.about-promise:not(.homepage-about-promise) .about-promise-card{
+  position:absolute;
+  inset:0;
+  display:flex;
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  z-index:0;
+  transform:perspective(1400px) rotateY(8deg) scale(.985);
+  transform-origin:center center;
+  transition:opacity 1.35s ease, transform 1.35s cubic-bezier(.2,.72,.2,1), visibility 0s linear 1.35s;
+  backface-visibility:hidden;
+  overflow:hidden;
+}
+.about-promise:not(.homepage-about-promise) .about-promise-card.is-active{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  z-index:1;
+  transform:perspective(1400px) rotateY(0) scale(1);
+  transition:opacity 1.35s ease, transform 1.35s cubic-bezier(.2,.72,.2,1), visibility 0s;
+}
+.about-promise:not(.homepage-about-promise) .about-promise-card > img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.about-promise:not(.homepage-about-promise) .about-promise-shade{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(90deg,rgba(3,13,29,.88) 0%,rgba(3,13,29,.70) 48%,rgba(3,13,29,.24) 100%),linear-gradient(0deg,rgba(3,13,29,.34),transparent 55%);
+}
+.about-promise:not(.homepage-about-promise) .about-promise-copy{
+  position:relative;
+  z-index:2;
+  width:min(100%,1050px);
+  max-width:1050px;
+  padding:clamp(20px,3vw,48px);
+}
+.about-promise:not(.homepage-about-promise) .about-promise-copy h3{
+  font-size:clamp(1.4rem,2.6vw,2.55rem);
+}
+.about-promise:not(.homepage-about-promise) .about-promise-copy p{
+  max-width:900px;
+  font-size:clamp(.88rem,1.05vw,1.04rem);
+  line-height:1.55;
+}
+@media(max-width:760px){
+  .about-promise:not(.homepage-about-promise){
+    width:94vw;
+    height:85vh;
+    height:85svh;
+    padding:14px 0;
+  }
+  .about-promise:not(.homepage-about-promise) > .wrap{
+    padding-inline:8px;
+  }
+  .about-promise:not(.homepage-about-promise) .about-promise-heading{
+    margin-bottom:10px;
+  }
+  .about-promise:not(.homepage-about-promise) .about-promise-heading p{
+    font-size:.88rem;
+    line-height:1.4;
+  }
+  .about-promise:not(.homepage-about-promise) .about-promise-copy{
+    padding:20px 18px;
+  }
+  .about-promise:not(.homepage-about-promise) .about-promise-copy p{
+    font-size:.86rem;
+    line-height:1.42;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .about-promise:not(.homepage-about-promise) .about-promise-card,
+  .about-promise:not(.homepage-about-promise) .about-promise-card.is-active{
+    transition:opacity .01ms linear;
+    transform:none;
+  }
+}

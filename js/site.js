@@ -530,26 +530,31 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/* Full-screen About promise carousel: one pillar at a time, five-second dwell */
+/* About promise carousel: one pillar at a time, ten-second reading interval */
 (() => {
   const initPromiseCarousel = () => {
     document.querySelectorAll('.about-promise:not(.homepage-about-promise) .about-promise-window').forEach(windowEl => {
-      if (windowEl.dataset.singleSlideReady === 'true') return;
+      if (windowEl.dataset.sequentialReady === 'true') return;
       const track = windowEl.querySelector('.about-promise-track');
-      if (!track || track.children.length < 4) return;
-      windowEl.dataset.singleSlideReady = 'true';
+      if (!track) return;
+      const cards = Array.from(track.querySelectorAll('.about-promise-card')).slice(0, 3);
+      if (cards.length !== 3) return;
+      windowEl.dataset.sequentialReady = 'true';
       windowEl.setAttribute('tabindex', '0');
-      windowEl.setAttribute('aria-label', 'Our Promise in Action. Use the left and right arrow keys to change service pillars.');
+      windowEl.setAttribute('aria-label', 'Our Promise in Action. Each service pillar remains visible for ten seconds. Use the left and right arrow keys to change slides.');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let index = 0;
       let timer = null;
       let paused = false;
-      let resetting = false;
 
-      const move = (next, animate = true) => {
-        track.style.transition = animate && !reduceMotion ? 'transform .75s cubic-bezier(.22,.72,.2,1)' : 'none';
-        track.style.transform = 'translate3d(-' + (next * 100) + '%,0,0)';
-        index = next;
+      const show = next => {
+        index = (next + cards.length) % cards.length;
+        cards.forEach((card, i) => {
+          const active = i === index;
+          card.classList.toggle('is-active', active);
+          card.setAttribute('aria-hidden', active ? 'false' : 'true');
+          card.inert = !active;
+        });
       };
       const stop = () => {
         if (timer) window.clearInterval(timer);
@@ -557,42 +562,35 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       const start = () => {
         stop();
-        if (paused || reduceMotion || document.hidden) return;
-        timer = window.setInterval(() => {
-          if (index === 2) move(3);
-          else move(index + 1);
-        }, 5000);
+        if (paused || document.hidden) return;
+        timer = window.setInterval(() => show(index + 1), 10000);
       };
+      const pause = () => { paused = true; stop(); };
+      const resume = () => { paused = false; start(); };
 
-      track.addEventListener('transitionend', event => {
-        if (event.propertyName !== 'transform' || index !== 3 || resetting) return;
-        resetting = true;
-        move(0, false);
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            track.style.transition = 'transform .75s cubic-bezier(.22,.72,.2,1)';
-            resetting = false;
-          });
-        });
+      track.querySelectorAll('.about-promise-card').forEach((card, i) => {
+        if (i >= 3) {
+          card.setAttribute('aria-hidden', 'true');
+          card.inert = true;
+        }
       });
-      windowEl.addEventListener('mouseenter', () => { paused = true; stop(); });
-      windowEl.addEventListener('mouseleave', () => { paused = false; start(); });
-      windowEl.addEventListener('focusin', () => { paused = true; stop(); });
+      show(0);
+      windowEl.addEventListener('mouseenter', pause);
+      windowEl.addEventListener('mouseleave', resume);
+      windowEl.addEventListener('focusin', pause);
       windowEl.addEventListener('focusout', event => {
-        if (!windowEl.contains(event.relatedTarget)) { paused = false; start(); }
+        if (!windowEl.contains(event.relatedTarget)) resume();
       });
       windowEl.addEventListener('keydown', event => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
-        const next = event.key === 'ArrowRight' ? (index + 1) % 3 : (index + 2) % 3;
-        move(next);
+        show(index + (event.key === 'ArrowRight' ? 1 : -1));
         start();
       });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) stop();
         else start();
       });
-      move(0, false);
       start();
     });
   };
