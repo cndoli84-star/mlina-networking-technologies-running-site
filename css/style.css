@@ -2408,3 +2408,17 @@ textarea:focus-visible {
   .cctv-capability-card:hover{transform:none}
   .cctv-capability-card:hover .cctv-capability-image{transform:none}
 }
+
+
+/* CCTV property-type cards: photographic backgrounds with readable foreground copy */
+.cctv-property-card{min-height:340px}
+.cctv-property-card h3{
+  margin:0 0 12px;
+  color:#fff;
+  font-size:clamp(19px,1.8vw,24px);
+  line-height:1.22;
+  text-wrap:balance;
+  text-shadow:0 2px 5px rgba(0,0,0,.35);
+}
+.cctv-property-card .cctv-capability-content{padding:clamp(20px,2.4vw,30px)}
+@media(max-width:760px){.cctv-property-card{min-height:330px}}
