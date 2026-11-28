@@ -2310,3 +2310,101 @@ textarea:focus-visible {
     transform:none;
   }
 }
+
+
+/* CCTV service capability cards: context-matched photographic backgrounds */
+.cctv-capability-card{
+  position:relative;
+  isolation:isolate;
+  min-height:370px;
+  display:flex;
+  align-items:flex-end;
+  overflow:hidden;
+  padding:0 !important;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;
+  background:#071a2e;
+  box-shadow:0 14px 34px rgba(5,24,44,.16);
+  color:#fff;
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.cctv-capability-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 20px 42px rgba(5,24,44,.24);
+}
+.cctv-capability-image{
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  transition:transform .65s cubic-bezier(.2,.7,.2,1);
+}
+.cctv-capability-card:hover .cctv-capability-image{transform:scale(1.055)}
+.cctv-capability-shade{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(0deg,rgba(3,13,27,.96) 0%,rgba(3,13,27,.82) 48%,rgba(3,13,27,.25) 100%);
+}
+.cctv-capability-content{
+  position:relative;
+  z-index:1;
+  width:100%;
+  padding:clamp(20px,2.4vw,30px);
+  color:#fff;
+}
+.cctv-capability-card .eyebrow{
+  display:inline-block;
+  margin-bottom:8px;
+  color:#b9ed67;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+}
+.cctv-capability-card h2{
+  margin:7px 0 12px;
+  color:#fff;
+  font-size:clamp(20px,2vw,26px);
+  line-height:1.2;
+  text-wrap:balance;
+}
+.cctv-capability-card p{
+  color:rgba(255,255,255,.92);
+  font-size:14px;
+  line-height:1.58;
+  text-shadow:0 1px 2px rgba(0,0,0,.2);
+}
+.cctv-capability-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-top:10px;
+  padding:10px 14px;
+  border:1px solid rgba(198,239,119,.65);
+  border-radius:7px;
+  background:rgba(7,59,112,.82);
+  color:#fff;
+  font-size:13px;
+  font-weight:750;
+  text-decoration:none;
+  transition:background .2s ease,border-color .2s ease;
+}
+.cctv-capability-cta:hover,.cctv-capability-cta:focus-visible{
+  background:#0b6a9c;
+  border-color:#c6ef77;
+  color:#fff;
+}
+@media(max-width:760px){
+  .cctv-capability-card{min-height:390px}
+  .cctv-capability-content{padding:21px 19px}
+  .cctv-capability-card p{font-size:13px;line-height:1.48}
+}
+@media(prefers-reduced-motion:reduce){
+  .cctv-capability-card,.cctv-capability-image,.cctv-capability-cta{transition:none}
+  .cctv-capability-card:hover{transform:none}
+  .cctv-capability-card:hover .cctv-capability-image{transform:none}
+}
