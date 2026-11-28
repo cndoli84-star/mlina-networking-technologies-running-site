@@ -2422,3 +2422,19 @@ textarea:focus-visible {
 }
 .cctv-property-card .cctv-capability-content{padding:clamp(20px,2.4vw,30px)}
 @media(max-width:760px){.cctv-property-card{min-height:330px}}
+
+
+/* Structured cabling capability cards: photographic backgrounds with clear white copy */
+.structured-cabling-card{min-height:380px}
+.structured-cabling-card .cctv-capability-content{padding:clamp(21px,2.5vw,32px)}
+.structured-cabling-card h2{
+  color:#fff;
+  font-size:clamp(20px,1.9vw,26px);
+  line-height:1.2;
+  text-wrap:balance;
+}
+.structured-cabling-card p{color:rgba(255,255,255,.94)}
+@media(max-width:760px){
+  .structured-cabling-card{min-height:400px}
+  .structured-cabling-card .cctv-capability-content{padding:22px 19px}
+}
