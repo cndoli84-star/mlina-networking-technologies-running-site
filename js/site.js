@@ -333,12 +333,12 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// HOMEPAGE SOLUTIONS CAROUSEL
+// HOMEPAGE SOLUTIONS CAROUSEL — seamless cyclic loop
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-home-carousel]').forEach(carousel => {
     const viewport = carousel.querySelector('.home-carousel-viewport');
     const track = carousel.querySelector('.home-carousel-track');
-    const slides = Array.from(carousel.querySelectorAll('.home-carousel-slide'));
+    const slides = Array.from(track ? track.querySelectorAll('.home-carousel-slide') : []);
     const prev = carousel.querySelector('.home-carousel-prev');
     const next = carousel.querySelector('.home-carousel-next');
     const dots = Array.from(carousel.querySelectorAll('.home-carousel-dots button'));
@@ -346,23 +346,76 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!viewport || !track || slides.length < 2 || !prev || !next || dots.length !== slides.length) return;
 
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let current = 0;
+    const duration = reduceMotion ? 0 : 720;
+    const interval = 5200;
+    let position = 1;
     let timer = null;
     let startX = 0;
     let startY = 0;
     let pointerActive = false;
     let paused = false;
-    const interval = 5500;
+    let moving = false;
 
-    function showSlide(index) {
-      current = (index + slides.length) % slides.length;
-      track.style.transform = 'translateX(-' + (current * 100) + '%)';
-      dots.forEach((dot, i) => {
-        if (i === current) dot.setAttribute('aria-current', 'true');
+    // Add boundary copies so the first/last transition never visibly jumps.
+    const firstClone = slides[0].cloneNode(true);
+    const lastClone = slides[slides.length - 1].cloneNode(true);
+    [firstClone, lastClone].forEach(clone => {
+      clone.setAttribute('aria-hidden', 'true');
+      clone.setAttribute('inert', '');
+      clone.classList.add('home-carousel-clone');
+    });
+    track.insertBefore(lastClone, slides[0]);
+    track.appendChild(firstClone);
+    track.style.transition = duration ? 'transform ' + duration + 'ms cubic-bezier(.22,.61,.36,1)' : 'none';
+    track.style.willChange = 'transform';
+
+    function logicalIndex() {
+      return (position - 1 + slides.length) % slides.length;
+    }
+
+    function updateControls() {
+      const active = logicalIndex();
+      dots.forEach((dot, index) => {
+        if (index === active) dot.setAttribute('aria-current', 'true');
         else dot.removeAttribute('aria-current');
       });
-      if (status) status.textContent = 'Slide ' + (current + 1) + ' of ' + slides.length;
+      if (status) status.textContent = 'Slide ' + (active + 1) + ' of ' + slides.length;
     }
+
+    function placeTrack(animate) {
+      track.style.transition = animate && duration
+        ? 'transform ' + duration + 'ms cubic-bezier(.22,.61,.36,1)'
+        : 'none';
+      track.style.transform = 'translate3d(-' + (position * 100) + '%,0,0)';
+      updateControls();
+    }
+
+    function moveTo(nextPosition) {
+      if (moving) return;
+      moving = true;
+      position = nextPosition;
+      placeTrack(true);
+      if (!duration) {
+        settleBoundary();
+        moving = false;
+      }
+    }
+
+    function settleBoundary() {
+      if (position === 0) {
+        position = slides.length;
+        placeTrack(false);
+      } else if (position === slides.length + 1) {
+        position = 1;
+        placeTrack(false);
+      }
+    }
+
+    track.addEventListener('transitionend', event => {
+      if (event.target !== track || event.propertyName !== 'transform') return;
+      settleBoundary();
+      moving = false;
+    });
 
     function stopAutoplay() {
       if (timer !== null) window.clearInterval(timer);
@@ -372,15 +425,18 @@ document.addEventListener('DOMContentLoaded', () => {
     function startAutoplay() {
       stopAutoplay();
       if (reduceMotion || paused || document.hidden) return;
-      timer = window.setInterval(() => showSlide(current + 1), interval);
+      timer = window.setInterval(() => moveTo(position + 1), interval);
     }
 
     function pauseAutoplay() { paused = true; stopAutoplay(); }
     function resumeAutoplay() { paused = false; startAutoplay(); }
 
-    prev.addEventListener('click', () => { showSlide(current - 1); startAutoplay(); });
-    next.addEventListener('click', () => { showSlide(current + 1); startAutoplay(); });
-    dots.forEach((dot, index) => dot.addEventListener('click', () => { showSlide(index); startAutoplay(); }));
+    prev.addEventListener('click', () => { moveTo(position - 1); startAutoplay(); });
+    next.addEventListener('click', () => { moveTo(position + 1); startAutoplay(); });
+    dots.forEach((dot, index) => dot.addEventListener('click', () => {
+      moveTo(index + 1);
+      startAutoplay();
+    }));
 
     carousel.addEventListener('mouseenter', pauseAutoplay);
     carousel.addEventListener('mouseleave', resumeAutoplay);
@@ -388,10 +444,9 @@ document.addEventListener('DOMContentLoaded', () => {
     carousel.addEventListener('focusout', event => {
       if (!carousel.contains(event.relatedTarget)) resumeAutoplay();
     });
-
     carousel.addEventListener('keydown', event => {
-      if (event.key === 'ArrowLeft') { event.preventDefault(); showSlide(current - 1); startAutoplay(); }
-      if (event.key === 'ArrowRight') { event.preventDefault(); showSlide(current + 1); startAutoplay(); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); moveTo(position - 1); startAutoplay(); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); moveTo(position + 1); startAutoplay(); }
     });
 
     viewport.addEventListener('pointerdown', event => {
@@ -405,7 +460,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const dx = event.clientX - startX;
       const dy = event.clientY - startY;
       if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
-      showSlide(dx < 0 ? current + 1 : current - 1);
+      moveTo(position + (dx < 0 ? 1 : -1));
       startAutoplay();
     });
     viewport.addEventListener('pointercancel', () => { pointerActive = false; });
@@ -415,7 +470,7 @@ document.addEventListener('DOMContentLoaded', () => {
       else if (!paused) startAutoplay();
     });
 
-    showSlide(0);
+    placeTrack(false);
     startAutoplay();
   });
 });
