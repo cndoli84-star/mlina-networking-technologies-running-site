@@ -2074,12 +2074,12 @@ textarea:focus-visible {
 }
 
 
-/* About page promise: full-screen, single-card carousel */
+/* About page promise: 70%-viewport, single-card carousel */
 .about-promise:not(.homepage-about-promise){
-  min-height:100vh;
-  min-height:100svh;
-  height:100vh;
-  height:100svh;
+  min-height:70vh;
+  min-height:70svh;
+  height:70vh;
+  height:70svh;
   box-sizing:border-box;
   display:flex;
   align-items:stretch;
@@ -2150,8 +2150,8 @@ textarea:focus-visible {
 @media(max-width:760px){
   .about-promise:not(.homepage-about-promise){
     padding:20px 0;
-    min-height:100svh;
-    height:100svh;
+    min-height:70svh;
+    height:70svh;
   }
   .about-promise:not(.homepage-about-promise) > .wrap{
     padding-inline:12px;
