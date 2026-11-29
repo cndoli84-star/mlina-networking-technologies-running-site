@@ -2534,3 +2534,14 @@ textarea:focus-visible {
 .web-business-capability-card:hover .cctv-capability-image{transform:scale(1.045)}
 @media(max-width:760px){.web-business-capabilities-grid{grid-template-columns:1fr;gap:18px}.web-business-capability-card,.web-business-capability-card .cctv-capability-content{min-height:430px}.web-business-capability-card .cctv-capability-content{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){.web-business-capability-card .cctv-capability-image{transition:none}}
+
+
+/* Provider logo panels for domain/DNS and web-hosting capability cards */
+.web-business-capability-card:has(.provider-brand-grid){background:linear-gradient(135deg,#10263d 0%,#173e5c 58%,#10263d 100%)}
+.web-business-capability-card:has(.provider-brand-grid) .cctv-capability-shade{background:linear-gradient(90deg,rgba(5,17,31,.48),rgba(5,17,31,.2))}
+.provider-brand-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:100%;margin:8px 0 4px}
+.provider-brand-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:86px;padding:10px 5px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.96);color:#15283b;text-align:center}
+.provider-brand-tile img{display:block;width:34px;height:34px;object-fit:contain}
+.provider-brand-tile span{font-size:clamp(10px,.9vw,12px);font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+.provider-brand-note{margin:3px 0 8px!important;color:rgba(255,255,255,.82)!important;font-size:12px;line-height:1.45!important}
+@media(max-width:760px){.provider-brand-grid{gap:7px}.provider-brand-tile{min-height:78px;padding:8px 3px}.provider-brand-tile img{width:30px;height:30px}.provider-brand-tile span{font-size:10px}}
