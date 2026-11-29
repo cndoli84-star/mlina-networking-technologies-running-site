@@ -2547,3 +2547,12 @@ textarea:focus-visible {
 .provider-brand-tile>span:last-child{font-size:11px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
 .provider-brand-note{margin:0 0 8px!important;color:rgba(255,255,255,.86)!important;font-size:11px;line-height:1.4!important}
 @media(max-width:760px){.provider-brand-grid{gap:6px}.provider-brand-tile{min-height:44px;padding:6px 7px;gap:7px}.provider-brand-mark{flex-basis:26px;width:26px;height:26px}.provider-brand-tile>span:last-child{font-size:10px}}
+
+
+/* Digital services by organisation type: four accessible image-led audience cards */
+.web-business-needs-section .section-intro{max-width:920px;margin:0 0 28px;line-height:1.75}
+.web-business-needs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.web-business-need-card{min-height:450px}
+.web-business-need-card .cctv-capability-content{min-height:450px}
+.web-business-need-card h2{max-width:29ch}
+@media(max-width:760px){.web-business-needs-grid{grid-template-columns:1fr;gap:18px}.web-business-need-card,.web-business-need-card .cctv-capability-content{min-height:440px}}
