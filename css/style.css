@@ -2459,3 +2459,15 @@ textarea:focus-visible {
   .structured-environment-card{min-height:420px}
   .structured-environment-card .cctv-capability-content{padding:22px 19px}
 }
+
+
+/* Access-control capability cards: full-image backgrounds with high-contrast service copy */
+.access-control-capability-card{min-height:440px}
+.access-control-capability-card .cctv-capability-content{padding:clamp(21px,2.4vw,31px)}
+.access-control-capability-card h2{max-width:27ch}
+.access-control-capability-card p{max-width:58ch}
+.access-control-capabilities-section .detail-grid{align-items:stretch}
+@media(max-width:760px){
+  .access-control-capability-card{min-height:460px}
+  .access-control-capability-card .cctv-capability-content{padding:22px 19px}
+}
