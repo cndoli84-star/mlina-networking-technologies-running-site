@@ -2536,10 +2536,14 @@ textarea:focus-visible {
 @media(prefers-reduced-motion:reduce){.web-business-capability-card .cctv-capability-image{transition:none}}
 
 
-/* Compact provider identifiers retain the original image-led capability-card design */
-.provider-brand-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;margin:2px 0 10px}
-.provider-brand-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:54px;padding:6px 4px;border:1px solid rgba(255,255,255,.42);border-radius:9px;background:rgba(255,255,255,.94);color:#15283b;text-align:center}
-.provider-brand-tile img{display:block;width:22px;height:22px;object-fit:contain}
-.provider-brand-tile span{font-size:10px;font-weight:800;line-height:1.1;overflow-wrap:anywhere}
-.provider-brand-note{margin:0 0 8px!important;color:rgba(255,255,255,.82)!important;font-size:11px;line-height:1.4!important}
-@media(max-width:760px){.provider-brand-grid{gap:6px}.provider-brand-tile{min-height:50px;padding:5px 2px}.provider-brand-tile img{width:20px;height:20px}.provider-brand-tile span{font-size:9px}}
+/* Provider wordmarks are rendered locally in CSS/text so no third-party logo images can fail to load */
+.provider-brand-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:560px;margin:2px 0 10px}
+.provider-brand-tile{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;min-width:0;min-height:48px;padding:7px 10px;border:1px solid rgba(255,255,255,.48);border-radius:9px;background:rgba(255,255,255,.96);color:#15283b;text-align:left}
+.provider-brand-mark{display:flex;flex:0 0 30px;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;background:#eef3f8;color:#15283b;font-size:13px;font-weight:900;letter-spacing:-.5px;line-height:1}
+.provider-brand-mark.provider-aws{color:#172b3a;font-size:17px;letter-spacing:-1.2px}
+.provider-brand-mark.provider-google{color:#4285f4;font-size:21px}
+.provider-brand-mark.provider-azure{background:#e7f3fc;color:#0078d4;font-size:11px}
+.provider-brand-mark.provider-digitalocean{background:#e8f3ff;color:#0080ff;font-size:11px}
+.provider-brand-tile>span:last-child{font-size:11px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.provider-brand-note{margin:0 0 8px!important;color:rgba(255,255,255,.86)!important;font-size:11px;line-height:1.4!important}
+@media(max-width:760px){.provider-brand-grid{gap:6px}.provider-brand-tile{min-height:44px;padding:6px 7px;gap:7px}.provider-brand-mark{flex-basis:26px;width:26px;height:26px}.provider-brand-tile>span:last-child{font-size:10px}}
