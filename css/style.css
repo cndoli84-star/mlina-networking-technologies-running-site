@@ -2488,3 +2488,33 @@ textarea:focus-visible {
 .access-control-facility-card:hover .cctv-capability-image{transform:scale(1.045)}
 @media(max-width:760px){.access-control-facilities-grid{grid-template-columns:1fr;gap:18px}.access-control-facility-card,.access-control-facility-card .cctv-capability-content{min-height:390px}.access-control-facility-card .cctv-capability-content{padding:24px 20px}}
 @media(prefers-reduced-motion:reduce){.access-control-facility-card .cctv-capability-image{transition:none}}
+
+
+/* IP PBX and VoIP capability cards: eight distinct image-led service panels */
+.ip-pbx-capabilities-section .ip-pbx-capabilities-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+  align-items:stretch;
+}
+.ip-pbx-capability-card{min-height:430px}
+.ip-pbx-capability-card .cctv-capability-content{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-height:430px;
+  padding:clamp(22px,2.6vw,34px);
+}
+.ip-pbx-capability-card h2{
+  max-width:32ch;
+  color:#fff;
+  font-size:clamp(20px,1.85vw,26px);
+  line-height:1.2;
+}
+.ip-pbx-capability-card p{max-width:66ch;color:rgba(255,255,255,.95)}
+.ip-pbx-capability-card .cctv-capability-cta{margin-top:12px}
+@media(max-width:760px){
+  .ip-pbx-capabilities-section .ip-pbx-capabilities-grid{grid-template-columns:1fr;gap:18px}
+  .ip-pbx-capability-card,.ip-pbx-capability-card .cctv-capability-content{min-height:420px}
+  .ip-pbx-capability-card .cctv-capability-content{padding:23px 20px}
+}
