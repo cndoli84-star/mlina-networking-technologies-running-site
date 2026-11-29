@@ -2471,3 +2471,20 @@ textarea:focus-visible {
   .access-control-capability-card{min-height:460px}
   .access-control-capability-card .cctv-capability-content{padding:22px 19px}
 }
+
+
+/* Access-control facility cards: four distinct image-led property applications */
+.access-control-facilities-section .section-intro{max-width:900px;margin:0 0 28px;line-height:1.75}
+.access-control-facilities-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.access-control-facility-card{position:relative;isolation:isolate;overflow:hidden;min-height:410px;border-radius:18px;background:#10263d}
+.access-control-facility-card .cctv-capability-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .55s ease}
+.access-control-facility-card .cctv-capability-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,17,31,.91),rgba(5,17,31,.68) 58%,rgba(5,17,31,.38))}
+.access-control-facility-card .cctv-capability-content{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:410px;padding:clamp(24px,3vw,36px);color:#fff}
+.access-control-facility-card .eyebrow{color:#b9ef63;letter-spacing:.11em;font-weight:800}
+.access-control-facility-card h3,.access-control-facility-card p{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.38)}
+.access-control-facility-card h3{max-width:28ch;line-height:1.2;margin:12px 0 14px}
+.access-control-facility-card p{max-width:62ch;line-height:1.65}
+.access-control-facility-card .cctv-capability-cta{margin-top:auto;padding-top:12px;color:#d7ff91;font-weight:750}
+.access-control-facility-card:hover .cctv-capability-image{transform:scale(1.045)}
+@media(max-width:760px){.access-control-facilities-grid{grid-template-columns:1fr;gap:18px}.access-control-facility-card,.access-control-facility-card .cctv-capability-content{min-height:390px}.access-control-facility-card .cctv-capability-content{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){.access-control-facility-card .cctv-capability-image{transition:none}}
