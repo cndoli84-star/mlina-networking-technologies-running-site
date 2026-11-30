@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+<title id="title">Fibre optic cable installation at a commercial site</title>
+<desc id="desc">Telecommunications technicians in safety equipment guide a fibre optic cable from a large reel into a protected underground duct trench, with a commercial building and cable installation equipment in the background.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9cc8dc"/><stop offset="1" stop-color="#e8f0e9"/></linearGradient>
+ <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#9b8060"/><stop offset="1" stop-color="#44382e"/></linearGradient>
+ <linearGradient id="vest" x2="0" y2="1"><stop stop-color="#f8e85b"/><stop offset="1" stop-color="#d9a92c"/></linearGradient>
+ <linearGradient id="cable" x2="0" y2="1"><stop stop-color="#ff9d39"/><stop offset="1" stop-color="#b94b13"/></linearGradient>
+ <linearGradient id="machine" x2="0" y2="1"><stop stop-color="#f3b52c"/><stop offset="1" stop-color="#b86b18"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+ <pattern id="gravel" width="70" height="42" patternUnits="userSpaceOnUse"><circle cx="8" cy="12" r="3" fill="#d0b18a" opacity=".45"/><circle cx="37" cy="28" r="4" fill="#302c28" opacity=".35"/><circle cx="61" cy="8" r="2" fill="#f0d0a1" opacity=".4"/></pattern>
+</defs>
+<rect width="1400" height="900" fill="url(#sky)"/>
+<circle cx="1140" cy="125" r="72" fill="#fff4cb" opacity=".65"/>
+<!-- distant business campus -->
+<path d="M0 360V250H160V360M185 360V190H390V360M420 360V225H610V360M1000 360V205H1200V360M1225 360V265H1400V360" fill="#b8c8c8"/>
+<g fill="#54778a" opacity=".85"><path d="M20 275h35v38H20zm60 0h35v38H80zm60 0h18v38h-18zM215 220h48v42h-48zm78 0h48v42h-48zm-78 75h48v42h-48zm78 0h48v42h-48zM450 255h45v38h-45zm75 0h45v38h-45zm500-20h50v42h-50zm82 0h50v42h-50zm-82 72h50v42h-50zm82 0h50v42h-50z"/></g>
+<path d="M0 360H1400V900H0Z" fill="url(#ground)"/>
+<path d="M0 360H1400V900H0Z" fill="url(#gravel)" opacity=".65"/>
+<!-- site road and trench -->
+<path d="M0 490L1400 410V550L0 660Z" fill="#59636a"/>
+<path d="M0 505L1400 425" stroke="#d9e0df" stroke-width="8" stroke-dasharray="50 36" opacity=".65"/>
+<path d="M250 545L1120 510L1240 900H120L250 900Z" fill="#332c27"/>
+<path d="M280 566L1095 532L1170 900H200Z" fill="#6f5037"/>
+<path d="M315 584L1060 555L1125 900H260Z" fill="#252a2c"/>
+<path d="M350 615L1025 585L1080 900H310Z" fill="#b97832" opacity=".45"/>
+<!-- orange microducts in trench -->
+<path d="M365 740C520 700 735 740 1010 660" fill="none" stroke="#111a20" stroke-width="34" stroke-linecap="round"/>
+<path d="M365 733C520 693 735 733 1010 653" fill="none" stroke="url(#cable)" stroke-width="23" stroke-linecap="round"/>
+<path d="M380 780C560 738 785 780 1030 700" fill="none" stroke="#e6b43b" stroke-width="13" stroke-linecap="round"/>
+<!-- spoil piles -->
+<path d="M0 650Q100 550 240 640T480 660L560 900H0Z" fill="#8b6949"/>
+<path d="M940 580Q1080 490 1200 590T1400 600V900H1120Z" fill="#92704c"/>
+<!-- cable drum trailer -->
+<ellipse cx="690" cy="520" rx="270" ry="45" fill="#151a1e" opacity=".3" filter="url(#shadow)"/>
+<rect x="430" y="330" width="520" height="155" rx="20" fill="url(#machine)" stroke="#70451d" stroke-width="9"/>
+<rect x="465" y="355" width="430" height="85" rx="10" fill="#26333a"/>
+<circle cx="530" cy="470" r="52" fill="#20272d"/><circle cx="530" cy="470" r="25" fill="#aeb8b8"/>
+<circle cx="855" cy="470" r="52" fill="#20272d"/><circle cx="855" cy="470" r="25" fill="#aeb8b8"/>
+<!-- large reel -->
+<g transform="translate(690 350)">
+ <circle r="178" fill="#5b3922" stroke="#d8a66d" stroke-width="22"/>
+ <circle r="150" fill="none" stroke="#a76a35" stroke-width="15"/>
+ <circle r="122" fill="none" stroke="#c47b38" stroke-width="14"/>
+ <circle r="94" fill="none" stroke="#9c5c2d" stroke-width="14"/>
+ <circle r="66" fill="#30383d" stroke="#d3a16a" stroke-width="18"/>
+ <circle r="25" fill="#d0d6d4"/>
+ <path d="M-178 0H178M0-178V178" stroke="#e5bd89" stroke-width="15"/>
+</g>
+<!-- cable from reel to trench -->
+<path d="M690 528C650 585 590 605 520 630S405 665 365 733" fill="none" stroke="#351f15" stroke-width="27" stroke-linecap="round"/>
+<path d="M690 528C650 585 590 605 520 630S405 665 365 733" fill="none" stroke="url(#cable)" stroke-width="17" stroke-linecap="round"/>
+<!-- safety cones and barriers -->
+<g><path d="M1050 472l-35 92h72l-35-92" fill="#ed7b24"/><path d="M1027 530h46" stroke="#fff" stroke-width="12"/><path d="M1180 460l-32 86h66l-34-86" fill="#ed7b24"/><path d="M1158 518h44" stroke="#fff" stroke-width="12"/></g>
+<path d="M1010 450H1240" stroke="#f1f0e6" stroke-width="15"/><path d="M1010 450H1240" stroke="#e35e35" stroke-width="8" stroke-dasharray="28 24"/>
+<!-- technician left, simplified professional figure -->
+<g transform="translate(290 390)">
+ <ellipse cx="0" cy="245" rx="72" ry="20" fill="#161d22" opacity=".35"/>
+ <path d="M-30 105L-52 220L-26 228L10 140L28 225L60 220L35 105Z" fill="#263746" stroke="#18232b" stroke-width="8"/>
+ <path d="M-34 55L-58 130L-32 165L40 160L60 120L35 52Z" fill="url(#vest)" stroke="#28343a" stroke-width="8"/>
+ <path d="M-27 72L32 72M-39 111L47 111" stroke="#f7f5dd" stroke-width="13"/>
+ <path d="M-35 70L-90 142L-75 157L-16 110M42 72L92 125L80 144L25 110" fill="none" stroke="#d5a06c" stroke-width="20" stroke-linecap="round"/>
+ <circle cx="0" cy="20" r="37" fill="#8d5a3b"/>
+ <path d="M-43 9Q0-38 43 9L36-10Q0-50-36-10Z" fill="#f0c63e" stroke="#6d5425" stroke-width="7"/>
+ <path d="M-26 245h45l15 18h-70zM28 238h42l18 18H25z" fill="#17232a"/>
+</g>
+<!-- technician right guiding cable -->
+<g transform="translate(1010 330)">
+ <ellipse cx="10" cy="330" rx="72" ry="20" fill="#161d22" opacity=".35"/>
+ <path d="M-30 170L-52 295L-20 304L14 215L45 300L78 292L37 165Z" fill="#293b4a" stroke="#18232b" stroke-width="8"/>
+ <path d="M-38 90L-55 190L-25 218L55 205L63 120L32 75Z" fill="url(#vest)" stroke="#28343a" stroke-width="8"/>
+ <path d="M-36 111L45 111M-42 155L54 155" stroke="#f8f5dc" stroke-width="13"/>
+ <path d="M-38 100L-100 155L-85 174L-16 145M46 102L112 142L100 163L35 145" fill="none" stroke="#d5a06c" stroke-width="20" stroke-linecap="round"/>
+ <circle cx="5" cy="42" r="37" fill="#6c4632"/>
+ <path d="M-40 27Q5-20 50 27L42 5Q5-32-32 5Z" fill="#f0c63e" stroke="#6d5425" stroke-width="7"/>
+ <path d="M-20 320h47l12 18h-68zM43 314h43l18 18H38z" fill="#17232a"/>
+</g>
+<!-- small cable conduit section and protective sleeve -->
+<path d="M112 790L300 770" stroke="#d5d9d6" stroke-width="28" stroke-linecap="round"/>
+<path d="M112 790L300 770" stroke="#6d858b" stroke-width="14" stroke-linecap="round"/>
+<g fill="#fff" opacity=".85"><circle cx="1230" cy="170" r="4"/><circle cx="1260" cy="205" r="3"/><circle cx="1300" cy="145" r="5"/></g>
+<!-- foreground framing -->
+<rect x="0" y="0" width="1400" height="900" fill="none" stroke="#0a2035" stroke-opacity=".16" stroke-width="24"/>
+</svg>
