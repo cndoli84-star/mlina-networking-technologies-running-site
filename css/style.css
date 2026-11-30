@@ -2849,3 +2849,56 @@ textarea:focus-visible {
   .fibre-project-process-card .fibre-process-card-content{min-height:360px;padding:22px 19px}
 }
 @media(prefers-reduced-motion:reduce){.fibre-project-process-card .fibre-process-card-image{transition:none}.fibre-project-process-card:hover .fibre-process-card-image{transform:none}}
+
+
+/* Intruder alarm capability cards: six image-led service panels with strong text contrast */
+.intruder-capability-card{
+  position:relative;isolation:isolate;overflow:hidden;display:flex;min-height:430px;
+  padding:0;border:1px solid rgba(255,255,255,.16);border-radius:17px;
+  background:#071a2e;box-shadow:0 14px 34px rgba(9,43,76,.12);
+}
+.intruder-capability-card .intruder-capability-image{
+  position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;
+  object-fit:cover;object-position:center;transition:transform .55s ease;
+}
+.intruder-capability-card .intruder-capability-shade{
+  position:absolute;inset:0;z-index:1;display:block;
+  background:linear-gradient(180deg,rgba(3,13,27,.58) 0%,rgba(3,13,27,.82) 38%,rgba(3,13,27,.97) 100%);
+}
+.intruder-capability-card:hover .intruder-capability-image{transform:scale(1.04)}
+.intruder-capability-card .intruder-capability-content{
+  position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;
+  width:100%;min-height:430px;padding:clamp(22px,2.5vw,30px);color:#fff;
+}
+.intruder-capability-card .eyebrow{
+  display:inline-flex;margin-bottom:8px;color:#d8ff9b;font-size:10px;font-weight:900;letter-spacing:.1em;
+  text-shadow:0 1px 3px rgba(0,0,0,.45);
+}
+.intruder-capability-card h2{
+  max-width:30ch;margin:0 0 12px;color:#fff;font-size:clamp(19px,1.8vw,23px);
+  line-height:1.23;text-shadow:0 2px 5px rgba(0,0,0,.48);
+}
+.intruder-capability-card p{
+  max-width:66ch;color:rgba(255,255,255,.97);font-size:13px;line-height:1.58;
+  text-shadow:0 1px 3px rgba(0,0,0,.5);
+}
+.intruder-capability-card .intruder-capability-benefit{
+  width:100%;margin-top:4px;padding:10px 12px;border-left:3px solid var(--green);
+  border-radius:0 9px 9px 0;background:rgba(4,20,34,.76);
+}
+.intruder-capability-card .intruder-capability-benefit strong{
+  display:block;margin:0 0 4px;color:#d8ff9b;font-size:12px;
+}
+.intruder-capability-card .intruder-capability-benefit p{margin:0;font-size:12px;line-height:1.5}
+.intruder-capability-card .cctv-capability-cta{
+  display:inline-flex;margin-top:auto;padding:12px 0 0;color:#d8ff9b;font-size:12px;font-weight:900;
+}
+@media(max-width:760px){
+ .intruder-capability-card,.intruder-capability-card .intruder-capability-content{min-height:unset}
+ .intruder-capability-card .intruder-capability-content{padding:22px 19px}
+ .intruder-capability-card .intruder-capability-benefit{margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .intruder-capability-card .intruder-capability-image{transition:none}
+ .intruder-capability-card:hover .intruder-capability-image{transform:none}
+}
