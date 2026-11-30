@@ -2586,3 +2586,24 @@ textarea:focus-visible {
 .network-security-environment-card:hover .cctv-capability-image{transform:scale(1.045)}
 @media(max-width:760px){.network-security-environments-grid{grid-template-columns:1fr;gap:18px}.network-security-environment-card,.network-security-environment-card .cctv-capability-content{min-height:430px}.network-security-environment-card .cctv-capability-content{padding:23px 20px}}
 @media(prefers-reduced-motion:reduce){.network-security-environment-card .cctv-capability-image{transition:none}.network-security-environment-card:hover .cctv-capability-image{transform:none}}
+
+
+/* Enterprise Wi-Fi cards: detailed, client-facing service explanations */
+.wifi-capabilities-section .section-intro{max-width:1000px;margin:0 0 30px;line-height:1.75}
+.wifi-capabilities-grid{gap:26px}
+.wifi-capability-card{min-height:unset;overflow:hidden;border-radius:18px}
+.wifi-capability-card .cctv-capability-content{min-height:unset;padding:clamp(22px,2.4vw,32px)}
+.wifi-capability-card .wifi-card-step{display:inline-flex;align-items:center;margin-bottom:10px;padding:6px 10px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(5,22,39,.72);color:#fff;font-size:10px;font-weight:900;letter-spacing:.09em}
+.wifi-capability-card .wifi-card-intro{font-size:14px;line-height:1.7;font-weight:600}
+.wifi-card-visual-note{margin:3px 0 15px;padding:10px 12px;border-left:3px solid #b8ed70;background:rgba(3,19,34,.72);color:#fff;font-size:12px;line-height:1.5}
+.wifi-card-includes{width:100%;margin:0 0 13px;padding:13px 15px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(4,19,34,.68);color:#fff;font-size:12px;line-height:1.55}
+.wifi-card-includes>strong{display:block;margin-bottom:7px;color:#d8ff9b;font-size:12px;letter-spacing:.02em}
+.wifi-card-includes ul{margin:0;padding-left:18px}
+.wifi-card-includes li{margin:0 0 6px;padding-left:2px;color:rgba(255,255,255,.97)}
+.wifi-card-includes li:last-child{margin-bottom:0}
+.wifi-card-outcome{width:100%;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:rgba(5,29,47,.7);font-size:12px;line-height:1.55}
+.wifi-card-outcome strong{color:#d8ff9b}
+.wifi-capability-card .network-security-brand-list{margin-top:2px}
+.wifi-capability-card .cctv-capability-cta{margin-top:14px}
+@media(max-width:760px){.wifi-capability-card .cctv-capability-content{padding:21px 18px}.wifi-card-includes{font-size:11.5px}.wifi-capability-card h2{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.wifi-capability-card .cctv-capability-image{transition:none}.wifi-capability-card:hover .cctv-capability-image{transform:none}}
