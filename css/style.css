@@ -2607,3 +2607,114 @@ textarea:focus-visible {
 .wifi-capability-card .cctv-capability-cta{margin-top:14px}
 @media(max-width:760px){.wifi-capability-card .cctv-capability-content{padding:21px 18px}.wifi-card-includes{font-size:11.5px}.wifi-capability-card h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.wifi-capability-card .cctv-capability-image{transition:none}.wifi-capability-card:hover .cctv-capability-image{transform:none}}
+
+
+/* Enterprise Wi-Fi service cards: compact two-column reading layout */
+.wifi-capabilities-section .wifi-capabilities-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+  align-items:stretch;
+}
+.wifi-capabilities-section .wifi-capability-card{
+  min-width:0;
+  min-height:0;
+  height:100%;
+  border-radius:15px;
+}
+.wifi-capabilities-section .wifi-capability-card .cctv-capability-content{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-height:0;
+  height:100%;
+  padding:18px;
+}
+.wifi-capabilities-section .wifi-card-step{
+  margin-bottom:6px;
+  padding:5px 8px;
+  font-size:9px;
+}
+.wifi-capabilities-section .wifi-capability-card .eyebrow{
+  margin-bottom:4px;
+  font-size:10px;
+}
+.wifi-capabilities-section .wifi-capability-card h2{
+  margin:5px 0 8px;
+  font-size:clamp(18px,1.55vw,22px);
+  line-height:1.18;
+}
+.wifi-capabilities-section .wifi-capability-card .wifi-card-intro{
+  margin:0 0 8px;
+  font-size:12.5px;
+  line-height:1.45;
+}
+.wifi-capabilities-section .wifi-card-visual-note{
+  margin:0 0 8px;
+  padding:7px 9px;
+  font-size:11px;
+  line-height:1.4;
+}
+.wifi-capabilities-section .wifi-card-includes{
+  margin:0 0 8px;
+  padding:9px 11px;
+  font-size:11px;
+  line-height:1.4;
+}
+.wifi-capabilities-section .wifi-card-includes>strong{
+  margin-bottom:4px;
+  font-size:11px;
+}
+.wifi-capabilities-section .wifi-card-includes ul{
+  padding-left:16px;
+}
+.wifi-capabilities-section .wifi-card-includes li{
+  margin-bottom:3px;
+  line-height:1.38;
+}
+.wifi-capabilities-section .wifi-card-outcome{
+  margin:0 0 8px;
+  padding:8px 10px;
+  font-size:11px;
+  line-height:1.4;
+}
+.wifi-capabilities-section .wifi-capability-card .network-security-brand-list{
+  gap:5px;
+  margin:0 0 8px;
+}
+.wifi-capabilities-section .wifi-capability-card .network-security-brand-list span{
+  padding:4px 7px;
+  font-size:9px;
+}
+.wifi-capabilities-section .wifi-capability-card .cctv-capability-cta{
+  margin-top:auto;
+  padding:8px 11px;
+  font-size:11px;
+}
+@media(max-width:720px){
+  .wifi-capabilities-section .wifi-capabilities-grid{
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+  .wifi-capabilities-section .wifi-capability-card .cctv-capability-content{
+    padding:19px 17px;
+  }
+  .wifi-capabilities-section .wifi-capability-card h2{
+    font-size:21px;
+  }
+  .wifi-capabilities-section .wifi-card-includes{
+    font-size:11.5px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .wifi-capabilities-section .wifi-capability-card,
+  .wifi-capabilities-section .wifi-capability-card .cctv-capability-image{
+    transition:none;
+  }
+  .wifi-capabilities-section .wifi-capability-card:hover{
+    transform:none;
+  }
+  .wifi-capabilities-section .wifi-capability-card:hover .cctv-capability-image{
+    transform:none;
+  }
+}
