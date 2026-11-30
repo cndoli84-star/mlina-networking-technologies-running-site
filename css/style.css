@@ -2902,3 +2902,26 @@ textarea:focus-visible {
  .intruder-capability-card .intruder-capability-image{transition:none}
  .intruder-capability-card:hover .intruder-capability-image{transform:none}
 }
+
+
+/* Intruder alarm premises cards: four distinct, client-focused image panels */
+.intruder-premises-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.intruder-premise-card{position:relative;isolation:isolate;overflow:hidden;display:flex;min-height:510px;padding:0;border:1px solid rgba(255,255,255,.16);border-radius:17px;background:#071a2e;box-shadow:0 14px 34px rgba(9,43,76,.12)}
+.intruder-premise-image{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .55s ease}
+.intruder-premise-shade{position:absolute;inset:0;z-index:1;display:block;background:linear-gradient(180deg,rgba(3,13,27,.48) 0%,rgba(3,13,27,.78) 35%,rgba(3,13,27,.97) 100%)}
+.intruder-premise-card:hover .intruder-premise-image{transform:scale(1.035)}
+.intruder-premise-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:510px;padding:clamp(22px,2.5vw,30px);color:#fff}
+.intruder-premise-content .eyebrow{margin-bottom:8px;color:#d8ff9b;font-size:10px;font-weight:900;letter-spacing:.1em;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.intruder-premise-content h3{max-width:30ch;margin:0 0 12px;color:#fff;font-size:clamp(19px,1.8vw,23px);line-height:1.23;text-shadow:0 2px 5px rgba(0,0,0,.48)}
+.intruder-premise-content p{max-width:66ch;color:rgba(255,255,255,.97);font-size:13px;line-height:1.58;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.intruder-premise-panel{width:100%;margin-top:5px;padding:11px 13px;border-left:3px solid var(--green);border-radius:0 9px 9px 0;background:rgba(4,20,34,.78)}
+.intruder-premise-panel strong,.intruder-premise-benefit strong{display:block;margin:0 0 5px;color:#d8ff9b;font-size:12px}
+.intruder-premise-panel ul{margin:0;padding-left:18px;color:#fff;font-size:12px;line-height:1.55}
+.intruder-premise-panel li{padding:2px 0}
+.intruder-premise-benefit{width:100%;margin-top:9px;padding:10px 12px;border-radius:8px;background:rgba(4,20,34,.72)}
+.intruder-premise-benefit p{margin:0;font-size:12px;line-height:1.5}
+.intruder-premise-content .cctv-capability-cta{display:inline-flex;margin-top:auto;padding:13px 0 0;color:#d8ff9b;font-size:12px;font-weight:900;text-decoration:none}
+.intruder-premise-content .cctv-capability-cta:hover{text-decoration:underline}
+.intruder-premises-note{max-width:950px;margin:24px auto 0;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:760px){.intruder-premises-grid{grid-template-columns:1fr;gap:18px}.intruder-premise-card,.intruder-premise-content{min-height:unset}.intruder-premise-content{padding:22px 19px}.intruder-premise-benefit{margin-top:7px}}
+@media(prefers-reduced-motion:reduce){.intruder-premise-image{transition:none}.intruder-premise-card:hover .intruder-premise-image{transform:none}}
