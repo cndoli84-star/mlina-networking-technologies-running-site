@@ -2572,3 +2572,17 @@ textarea:focus-visible {
 .network-security-capability-card:hover .cctv-capability-image{transform:scale(1.045)}
 @media(max-width:760px){.network-security-capabilities-grid{grid-template-columns:1fr;gap:18px}.network-security-capability-card,.network-security-capability-card .cctv-capability-content{min-height:440px}.network-security-capability-card .cctv-capability-content{padding:23px 20px}.network-security-capability-card p{line-height:1.52}}
 @media(prefers-reduced-motion:reduce){.network-security-capability-card .cctv-capability-image{transition:none}.network-security-capability-card:hover .cctv-capability-image{transform:none}}
+
+
+/* Network security audience cards: four distinct environment-specific image panels */
+.network-security-environments-section .section-intro{max-width:940px;margin:0 0 28px;line-height:1.75}
+.network-security-environments-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.network-security-environment-card{min-height:440px;border-radius:18px;overflow:hidden}
+.network-security-environment-card .cctv-capability-content{display:flex;flex-direction:column;align-items:flex-start;min-height:440px;padding:clamp(23px,2.6vw,34px);color:#fff}
+.network-security-environment-card .eyebrow{color:#c8f27b;letter-spacing:.1em;font-weight:800}
+.network-security-environment-card h3{max-width:30ch;margin:10px 0 13px;color:#fff;font-size:clamp(21px,1.9vw,26px);line-height:1.2;text-shadow:0 2px 5px rgba(0,0,0,.4)}
+.network-security-environment-card p{max-width:62ch;color:rgba(255,255,255,.97);line-height:1.58;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.network-security-environment-card .cctv-capability-cta{margin-top:auto;padding-top:12px;color:#d8ff9b;font-weight:800}
+.network-security-environment-card:hover .cctv-capability-image{transform:scale(1.045)}
+@media(max-width:760px){.network-security-environments-grid{grid-template-columns:1fr;gap:18px}.network-security-environment-card,.network-security-environment-card .cctv-capability-content{min-height:430px}.network-security-environment-card .cctv-capability-content{padding:23px 20px}}
+@media(prefers-reduced-motion:reduce){.network-security-environment-card .cctv-capability-image{transition:none}.network-security-environment-card:hover .cctv-capability-image{transform:none}}
