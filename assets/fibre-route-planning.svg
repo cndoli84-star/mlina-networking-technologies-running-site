@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">Fibre optic route planning map</title>
+<desc id="desc">A dark technical map with streets, building blocks, fibre route lines, access chambers and network endpoints.</desc>
+<defs>
+  <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#47617b" stroke-width="2" opacity=".35"/></pattern>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#203a55"/><stop offset="1" stop-color="#07182b"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#grid)"/>
+<g fill="#314d68" stroke="#718ba2" stroke-width="4" opacity=".82">
+  <path d="M70 80h330v190H70zM470 75h260v230H470zM850 65h300v190H850zM1250 80h270v210h-270z"/>
+  <path d="M80 390h250v230H80zM410 380h360v250H410zM850 390h270v230H850zM1200 390h320v230h-320z"/>
+  <path d="M80 730h330v190H80zM490 720h260v200H490zM840 720h300v200H840zM1230 720h280v200h-280z"/>
+</g>
+<g fill="none" stroke="#9ab0c4" stroke-width="22" opacity=".45">
+  <path d="M0 330H1600M0 670H1600M430 0V1000M800 0V1000M1180 0V1000"/>
+</g>
+<g fill="none" stroke="#d8e5ef" stroke-width="5" stroke-dasharray="20 18" opacity=".55">
+  <path d="M0 330H1600M0 670H1600M430 0V1000M800 0V1000M1180 0V1000"/>
+</g>
+<path d="M150 820L150 510L520 510L520 180L990 180L990 510L1390 510L1390 820" fill="none" stroke="#ffc857" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+<path d="M150 820L150 510L520 510L520 180L990 180L990 510L1390 510L1390 820" fill="none" stroke="#fff0b5" stroke-width="5" stroke-dasharray="16 16"/>
+<path d="M150 820L340 820L340 850M520 510L690 510L690 670L990 670" fill="none" stroke="#46c7e8" stroke-width="9" stroke-dasharray="18 14" opacity=".95"/>
+<g stroke="#fff" stroke-width="6">
+  <circle cx="150" cy="820" r="28" fill="#7ddc69"/><circle cx="520" cy="180" r="24" fill="#46c7e8"/><circle cx="990" cy="510" r="24" fill="#46c7e8"/><circle cx="1390" cy="820" r="30" fill="#7ddc69"/>
+</g>
+<g fill="#f5fbff" font-family="Arial,sans-serif" font-weight="700">
+  <text x="205" y="800" font-size="34">SITE A</text><text x="570" y="150" font-size="30">FIBRE ROUTE</text><text x="1040" y="480" font-size="30">ACCESS POINT</text><text x="1220" y="885" font-size="34">SITE B</text>
+  <text x="90" y="955" font-size="25" fill="#b9d0e3" letter-spacing="5">ROUTE • CAPACITY • SPLICE LOCATIONS • TERMINATION</text>
+</g>
+</svg>
