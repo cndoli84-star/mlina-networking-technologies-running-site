@@ -2718,3 +2718,8 @@ textarea:focus-visible {
     transform:none;
   }
 }
+
+
+/* Wi-Fi environment cards: keep two clear columns on desktop and tablet, one on narrow phones */
+.wifi-environments-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+@media(max-width:640px){.wifi-environments-grid{grid-template-columns:1fr;gap:18px}}
