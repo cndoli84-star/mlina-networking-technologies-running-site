@@ -1,4 +1,19 @@
 
+// Fibre installation card: prefer the real project photograph, but fall back
+// to the locally hosted illustration if the external photo host is unavailable.
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('img[data-fallback]').forEach(image => {
+    const fallback = image.dataset.fallback;
+    if (!fallback) return;
+    image.addEventListener('error', () => {
+      if (image.dataset.fallbackUsed === 'true') return;
+      image.dataset.fallbackUsed = 'true';
+      image.removeAttribute('srcset');
+      image.src = fallback;
+    }, { once: true });
+  });
+});
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // RESPONSIVE NAVIGATION AND DROPDOWN CONTROLS
