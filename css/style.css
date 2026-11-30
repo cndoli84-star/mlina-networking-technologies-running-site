@@ -2723,3 +2723,21 @@ textarea:focus-visible {
 /* Wi-Fi environment cards: keep two clear columns on desktop and tablet, one on narrow phones */
 .wifi-environments-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
 @media(max-width:640px){.wifi-environments-grid{grid-template-columns:1fr;gap:18px}}
+
+
+/* Fibre optic service cards: six image-led capability panels in a compact two-column layout */
+.fibre-capabilities-section .detail-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+  align-items:stretch;
+}
+.fibre-capability-card{min-height:410px}
+.fibre-capability-card .cctv-capability-content{padding:clamp(21px,2.5vw,32px)}
+.fibre-capability-card h2{max-width:30ch}
+.fibre-capability-card p{max-width:62ch}
+@media(max-width:760px){
+  .fibre-capabilities-section .detail-grid{grid-template-columns:1fr;gap:18px}
+  .fibre-capability-card{min-height:400px}
+  .fibre-capability-card .cctv-capability-content{padding:22px 19px}
+}
