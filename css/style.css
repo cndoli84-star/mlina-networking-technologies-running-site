@@ -3012,3 +3012,29 @@ textarea:focus-visible {
 @keyframes technology-logo-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 11px))}}
 @media(max-width:600px){.technology-ecosystem-section{padding:24px 0}.technology-ecosystem-panel{padding:24px 15px;border-radius:13px}.technology-logo-item{width:142px;height:88px;padding:13px}.technology-logo-track{gap:14px;animation-duration:58s}.technology-logo-slider{--logo-gap:14px}.technology-ecosystem-note{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.technology-logo-track{animation:none}.technology-logo-slider{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.technology-logo-track-copy{display:none}}
+
+
+/* TECHNOLOGY ECOSYSTEM: compact presentation to keep following page content visible */
+.technology-ecosystem-section{padding:12px 0}
+.technology-ecosystem-panel{padding:14px clamp(16px,2.4vw,28px);border-radius:14px}
+.technology-ecosystem-heading{max-width:900px;margin:0 auto 8px}
+.technology-ecosystem-heading .eyebrow{font-size:10px;letter-spacing:2px}
+.technology-ecosystem-heading h2{font-size:clamp(21px,2.2vw,27px);line-height:1.12;margin:4px 0 5px}
+.technology-ecosystem-heading p{font-size:12.5px;line-height:1.4;max-width:850px}
+.technology-logo-slider{--logo-gap:14px;padding:7px 0}
+.technology-logo-track{gap:var(--logo-gap)}
+.technology-logo-item{width:132px;height:70px;padding:9px;border-radius:9px}
+.technology-logo-item img{max-width:112px;max-height:50px}
+.technology-ecosystem-note{font-size:10.5px;line-height:1.35;margin:7px auto 0;max-width:940px}
+@media(max-width:600px){
+  .technology-ecosystem-section{padding:9px 0}
+  .technology-ecosystem-panel{padding:13px 12px;border-radius:11px}
+  .technology-ecosystem-heading{margin-bottom:7px}
+  .technology-ecosystem-heading h2{font-size:21px}
+  .technology-ecosystem-heading p{font-size:12px;line-height:1.4}
+  .technology-logo-slider{--logo-gap:10px;padding:6px 0}
+  .technology-logo-item{width:112px;height:62px;padding:8px}
+  .technology-logo-item img{max-width:96px;max-height:44px}
+  .technology-logo-track{gap:10px;animation-duration:58s}
+  .technology-ecosystem-note{font-size:10px;line-height:1.35;margin-top:6px}
+}
