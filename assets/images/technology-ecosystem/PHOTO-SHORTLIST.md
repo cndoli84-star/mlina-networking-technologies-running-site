@@ -31,3 +31,19 @@ This is a review-ready shortlist of Pexels photographs for MLINA's technology ca
 ## Not shortlisted yet
 
 Access-control readers, intruder-alarm panels, UPS systems, business laptops, and specific firewall appliances need more targeted photo selection. Do not substitute unrelated generic technology imagery for these categories.
+
+
+## Additional category candidates
+
+| Category | Proposed filename | Photo and suitability | Contributor / source |
+|---|---|---|---|
+| Access control | `access-control-gate-keypad.jpg` | Person using a gate keypad; directly illustrates PIN-based entry. Check the visible person and any property/privacy concerns before publication | Kampus Production — https://www.pexels.com/photo/a-person-using-a-gate-keypad-6682880/ |
+| Access control / intercom | `access-control-video-intercom.jpg` | Wall-mounted security intercom and keypad with visible wiring; relevant to door-entry systems | Joshua Brown — https://www.pexels.com/photo/close-up-of-an-intercom-13007861/ |
+| Intruder / fire alarm systems | `intruder-alarms-fire-alarm-device.jpg` | Wall-mounted fire alarm device; use only as a general alarm-system supporting image, not as an intruder-alarm panel | panumas nikhomkhai — https://www.pexels.com/photo/wall-mounted-red-fire-alarm-system-37893435/ |
+| Business computing | `computing-business-laptop.jpg` | Laptop in a business workspace; suitable as a general endpoint-computing image. It depicts an Acer device, so do not label it Lenovo ThinkPad or another brand | Matheus Bertelli — https://www.pexels.com/photo/laptop-in-office-26150604/ |
+
+### Categories still requiring a better match
+
+- **UPS / power backup:** the search results did not produce a sufficiently clear photograph of an actual UPS unit. Keep this category open rather than using a generic server-rack photograph as if it were a UPS.
+- **Intruder alarm control panels:** the current alarm candidate is a fire-alarm device, not a burglar-alarm panel. A proper alarm keypad/control-panel image is still needed.
+- **Business laptop brands:** the laptop candidate is generic supporting imagery and must not be represented as a Lenovo ThinkPad product image.
