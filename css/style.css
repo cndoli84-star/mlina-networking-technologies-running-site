@@ -2992,3 +2992,23 @@ textarea:focus-visible {
 .lan-scope-note{max-width:1000px;margin:18px 0 0;color:#687b8d;font-size:12px;line-height:1.6}
 @media(max-width:720px){.lan-capabilities-section .lan-capabilities-grid{grid-template-columns:1fr;gap:15px}.lan-capability-card .cctv-capability-content{padding:20px 18px}.lan-capability-card h2{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.lan-capability-card .cctv-capability-image{transition:none}.lan-capability-card:hover .cctv-capability-image{transform:none}}
+
+
+/* TECHNOLOGY ECOSYSTEM: shared accessible manufacturer logo slider */
+.technology-ecosystem-section{padding:34px 0}
+.technology-ecosystem-panel{position:relative;overflow:hidden;isolation:isolate;padding:clamp(24px,4vw,42px);border-radius:18px;text-align:center;color:#fff;background:radial-gradient(ellipse at 90% 0%,rgba(56,189,248,.19),transparent 42%),linear-gradient(125deg,#061b35,#073b70 70%,#092b4d);box-shadow:0 16px 42px rgba(4,25,49,.16)}
+.technology-ecosystem-heading{max-width:790px;margin:0 auto 26px}
+.technology-ecosystem-heading .eyebrow{color:#b8dc46;letter-spacing:2.5px;font-weight:800}
+.technology-ecosystem-heading h2{color:#fff;margin:9px 0 10px;font-size:clamp(25px,3vw,35px);line-height:1.15}
+.technology-ecosystem-heading p{color:#d9e8f6;margin:0 auto;max-width:730px;font-size:14px;line-height:1.65}
+.technology-logo-slider{--logo-gap:22px;display:flex;overflow:hidden;gap:var(--logo-gap);width:100%;padding:18px 0;position:relative;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.technology-logo-track{display:flex;align-items:center;gap:var(--logo-gap);flex:0 0 auto;min-width:max-content;list-style:none;margin:0;padding:0;animation:technology-logo-scroll 68s linear infinite}
+.technology-logo-track-copy{margin-left:0}
+.technology-logo-item{width:174px;height:104px;display:flex;align-items:center;justify-content:center;padding:16px;background:#fff;border:1px solid rgba(255,255,255,.32);border-radius:12px;box-shadow:0 7px 20px rgba(0,0,0,.12)}
+.technology-logo-item img{display:block;width:100%;height:100%;max-width:145px;max-height:68px;object-fit:contain}
+.technology-logo-slider:hover .technology-logo-track,.technology-logo-slider:focus-within .technology-logo-track,.technology-logo-slider:focus .technology-logo-track{animation-play-state:paused}
+.technology-logo-slider:focus-visible{outline:3px solid #b8dc46;outline-offset:5px;border-radius:12px}
+.technology-ecosystem-note{color:#d9e8f6;font-size:12px;line-height:1.6;max-width:900px;margin:18px auto 0}
+@keyframes technology-logo-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 11px))}}
+@media(max-width:600px){.technology-ecosystem-section{padding:24px 0}.technology-ecosystem-panel{padding:24px 15px;border-radius:13px}.technology-logo-item{width:142px;height:88px;padding:13px}.technology-logo-track{gap:14px;animation-duration:58s}.technology-logo-slider{--logo-gap:14px}.technology-ecosystem-note{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.technology-logo-track{animation:none}.technology-logo-slider{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.technology-logo-track-copy{display:none}}
