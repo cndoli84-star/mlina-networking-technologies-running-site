@@ -3,8 +3,9 @@
    MLINA NETWORKING TECHNOLOGIES LTD.
    EMAILJS PROJECT ENQUIRY INTEGRATION
 
-   EmailJS recipient:
-   internetworkingsolutions.cc@gmail.com
+   EmailJS recipient required in template_rlfwfqo:
+   info@internetworkingsolutions.cc
+   Template subject should use {{subject}}
 
    Form ID: lead-form
    ========================================== */
@@ -191,7 +192,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             showStatus(
-                "We could not submit your project request. Please try again or email internetworkingsolutions.cc@gmail.com directly.",
+                "We could not submit your project request. Please try again or email info@internetworkingsolutions.cc directly.",
                 "error"
             );
 
