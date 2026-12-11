@@ -502,6 +502,33 @@
             </select>
           </label>
 
+          <div class="form-row">
+            <label for="project_type">
+              Project type *
+              <select id="project_type" name="project_type" required>
+                <option value="">Select project type</option>
+                <option>New installation</option>
+                <option>Upgrade / expansion</option>
+                <option>Maintenance / repair</option>
+                <option>Consultancy / site survey</option>
+                <option>Multi-site deployment</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label for="project_size">
+              Project size *
+              <select id="project_size" name="project_size" required>
+                <option value="">Select project size</option>
+                <option>Small - single site / 1-10 endpoints</option>
+                <option>Medium - 2-5 sites / 11-50 endpoints</option>
+                <option>Large - 6+ sites / 51-200 endpoints</option>
+                <option>Enterprise - 200+ endpoints / multi-campus</option>
+                <option>To be assessed during site survey</option>
+              </select>
+            </label>
+          </div>
+
           <label for="project_location">
             Project location *
             <input
