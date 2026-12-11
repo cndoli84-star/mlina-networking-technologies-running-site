@@ -14,7 +14,8 @@
 const EMAILJS_CONFIG = {
     publicKey: "F-ZxZ2fcCY3y-HoG3",
     serviceID: "service_brfkkne",
-    templateID: "template_rlfwfqo"
+    templateID: "template_rlfwfqo",
+    autoReplyTemplateID: "template_01td4w5"
 };
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -165,12 +166,51 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (response && response.status === 200) {
 
+                // Send the customer a copy of the enquiry using MLINA's
+                // existing customer confirmation template.
+                let confirmationSent = false;
+
+                try {
+                    await new Promise(function (resolve) {
+                        window.setTimeout(resolve, 1100);
+                    });
+
+                    const confirmation = await emailjs.send(
+                        EMAILJS_CONFIG.serviceID,
+                        EMAILJS_CONFIG.autoReplyTemplateID,
+                        {
+                            name: form.elements.namedItem("name").value,
+                            email: form.elements.namedItem("email").value,
+                            company: form.elements.namedItem("company").value,
+                            phone: form.elements.namedItem("phone").value,
+                            service: form.elements.namedItem("service").value,
+                            project_type: form.elements.namedItem("project_type").value,
+                            project_size: form.elements.namedItem("project_size").value,
+                            project_location: form.elements.namedItem("project_location").value,
+                            budget: form.elements.namedItem("budget").value,
+                            timeline: form.elements.namedItem("timeline").value,
+                            message: form.elements.namedItem("message").value
+                        }
+                    );
+
+                    confirmationSent = !!confirmation && confirmation.status === 200;
+
+                } catch (confirmationError) {
+                    console.error("MLINA customer confirmation failed:", {
+                        status: confirmationError.status || "Unavailable",
+                        text: confirmationError.text || "No additional error details",
+                        message: confirmationError.message || "Unknown error"
+                    });
+                }
+
                 showStatus(
-                    "Thank you for contacting Mlina Networking Technologies! Your project request has been successfully submitted. Our team will contact you shortly.",
+                    confirmationSent
+                        ? "Thank you for contacting MLINA Networking Technologies! Your project request has been received, and a confirmation email has been sent to you."
+                        : "Your project request has been received by MLINA Networking Technologies. We could not send the automatic confirmation email, but our team will contact you shortly.",
                     "success"
                 );
 
-                // Clear submitted fields after successful delivery.
+                // Clear submitted fields after the notification and reply attempt.
                 form.reset();
 
             } else {
